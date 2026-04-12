@@ -1,8 +1,14 @@
 package com.TaskManager.TaskManager.dto.auth;
 
 import jakarta.validation.constraints.NotBlank;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 // Incoming login data
+@Getter
+@Setter
+@NoArgsConstructor
 public class LoginRequest {
 
     @NotBlank(message = "Username is required")
@@ -10,16 +16,4 @@ public class LoginRequest {
 
     @NotBlank(message = "Password is required")
     private String password;
-
-    public LoginRequest() {
-
-    }
-
-    public String getUsername() {
-        return username;
-    }
-
-    public String getPassword() {
-        return password;
-    }
 }

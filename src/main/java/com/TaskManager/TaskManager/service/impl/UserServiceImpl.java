@@ -3,17 +3,16 @@ package com.TaskManager.TaskManager.service.impl;
 import com.TaskManager.TaskManager.model.User;
 import com.TaskManager.TaskManager.repository.UserRepository;
 import com.TaskManager.TaskManager.service.UserService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
+@Service
+@RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
-
-    public UserServiceImpl(UserRepository userRepository) {
-        this.userRepository = userRepository;
-    }
 
     @Override
     public Optional<User> findByUsername(String username) {

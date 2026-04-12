@@ -1,24 +1,25 @@
 package com.TaskManager.TaskManager.service;
 
-import com.TaskManager.TaskManager.model.Task;
+import com.TaskManager.TaskManager.dto.task.CreateTaskRequest;
+import com.TaskManager.TaskManager.dto.task.TaskResponse;
+import com.TaskManager.TaskManager.dto.task.UpdateTaskRequest;
 import com.TaskManager.TaskManager.model.TaskStatus;
-import com.TaskManager.TaskManager.model.User;
 
 import java.util.List;
 
 public interface TaskService {
 
-    List<Task> getAllTasksByUser(User user);
+    List<TaskResponse> getAllTasks(String username);
 
-    Task getTaskByIdAndUser(Long id, User user);
+    TaskResponse getTaskById(Long id, String username);
 
-    Task createTask(Task task, User user);
+    TaskResponse createTask(CreateTaskRequest request, String username);
 
-    Task updateTask(Long id, Task updatedTask, User user);
+    TaskResponse updateTask(Long id, UpdateTaskRequest request, String username);
 
-    void deleteTask(Long id, User user);
+    void deleteTask(Long id, String username);
 
-    List<Task> getTasksByStatus(User user, TaskStatus status);
+    List<TaskResponse> getTasksByStatus(String username, TaskStatus status);
 
-    List<Task> searchTasksByTitle(User user, String keyword);
+    List<TaskResponse> searchTasksByTitle(String username, String keyword);
 }
